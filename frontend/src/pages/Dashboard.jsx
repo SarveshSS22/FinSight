@@ -781,7 +781,11 @@ export default function Dashboard() {
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3>New Transaction</h3>
-              <button className="icon-delete" onClick={() => setShowTxModal(false)}>
+              <button
+                type="button"
+                className="icon-delete"
+                onClick={() => setShowTxModal(false)}
+              >
                 <X size={18} />
               </button>
             </div>
@@ -791,14 +795,20 @@ export default function Dashboard() {
                 <button
                   type="button"
                   className={txType === "EXPENSE" ? "active-expense" : ""}
-                  onClick={() => { setTxType("EXPENSE"); setTxCategoryId(""); }}
+                  onClick={() => {
+                    setTxType("EXPENSE");
+                    setTxCategoryId("");
+                  }}
                 >
                   Expense
                 </button>
                 <button
                   type="button"
                   className={txType === "INCOME" ? "active-income" : ""}
-                  onClick={() => { setTxType("INCOME"); setTxCategoryId(""); }}
+                  onClick={() => {
+                    setTxType("INCOME");
+                    setTxCategoryId("");
+                  }}
                 >
                   Income
                 </button>
@@ -817,12 +827,17 @@ export default function Dashboard() {
               />
 
               <label>Category</label>
-              <select value={txCategoryId} onChange={(e) => setTxCategoryId(e.target.value)}>
+              <select
+                value={txCategoryId}
+                onChange={(e) => setTxCategoryId(e.target.value)}
+              >
                 <option value="">Uncategorized</option>
                 {categories
                   .filter((c) => c.type === txType)
                   .map((c) => (
-                    <option key={c.id} value={c.id}>{c.name}</option>
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
                   ))}
               </select>
 
@@ -841,36 +856,109 @@ export default function Dashboard() {
                 onChange={(e) => setTxDescription(e.target.value)}
                 placeholder="e.g., Weekly groceries"
               />
-              <AnimatePresence>
-  {showTxModal && (
-    <motion.div
-      className="modal-backdrop"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={() => setShowTxModal(false)}
-    >
-      <motion.div
-        className="modal-card"
-        initial={{ opacity: 0, scale: 0.94, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.94, y: 12 }}
-        transition={{ duration: 0.2 }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* keep your existing modal-header and form here */}
-      </motion.div>
-    </motion.div>
-  )}
-</AnimatePresence>
 
-              <button type="submit" className="primary-cta" style={{ marginTop: "0.5rem" }}>
-                Save Transaction
+              <button type="submit" className="btn-primary">
+                Add Transaction
               </button>
             </form>
           </div>
         </div>
       )}
+              <AnimatePresence>
+        {showTxModal && (
+          <motion.div
+            className="modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowTxModal(false)}
+          >
+            <motion.div
+              className="modal-card"
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="modal-header">
+                <h3>New Transaction</h3>
+                <button
+                  type="button"
+                  className="icon-delete"
+                  onClick={() => setShowTxModal(false)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <form onSubmit={handleAddTransaction}>
+                <div className="type-toggle">
+                  <button
+                    type="button"
+                    className={txType === "EXPENSE" ? "active-expense" : ""}
+                    onClick={() => { setTxType("EXPENSE"); setTxCategoryId(""); }}
+                  >
+                    Expense
+                  </button>
+                  <button
+                    type="button"
+                    className={txType === "INCOME" ? "active-income" : ""}
+                    onClick={() => { setTxType("INCOME"); setTxCategoryId(""); }}
+                  >
+                    Income
+                  </button>
+                </div>
+
+                <label>Amount ($)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  value={txAmount}
+                  onChange={(e) => setTxAmount(e.target.value)}
+                  placeholder="0.00"
+                  required
+                  autoFocus
+                />
+
+                <label>Category</label>
+                <select
+                  value={txCategoryId}
+                  onChange={(e) => setTxCategoryId(e.target.value)}
+                >
+                  <option value="">Uncategorized</option>
+                  {categories
+                    .filter((c) => c.type === txType)
+                    .map((c) => (
+                      <option key={c.id} value={c.id}>{c.name}</option>
+                    ))}
+                </select>
+
+                <label>Date</label>
+                <input
+                  type="date"
+                  value={txDate}
+                  onChange={(e) => setTxDate(e.target.value)}
+                  required
+                />
+
+                <label>Description</label>
+                <input
+                  type="text"
+                  value={txDescription}
+                  onChange={(e) => setTxDescription(e.target.value)}
+                  placeholder="e.g., Weekly groceries"
+                />
+
+                <button type="submit" className="primary-cta" style={{ marginTop: "0.5rem" }}>
+                  Save Transaction
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
